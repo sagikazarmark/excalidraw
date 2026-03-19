@@ -497,6 +497,23 @@
     "resetLibrary": "Reset library",
     "removeItemsFromLib": "Remove selected items from library"
   },
+  "batchExportDialog": {
+    "title": "Export frames",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "noFrames": "No frames found. Add frames to your canvas to use batch export.",
+    "framesSelected": "{{count}} frame(s) selected",
+    "exportZip": "Export as ZIP",
+    "exportSingle": "Export",
+    "exporting": "Exporting {{current}}/{{total}}...",
+    "format": "Format",
+    "untitledFrame": "Untitled frame",
+    "label": {
+      "withBackground": "Background",
+      "darkMode": "Dark mode",
+      "scale": "Scale"
+    }
+  },
   "imageExportDialog": {
     "header": "Export image",
     "label": {

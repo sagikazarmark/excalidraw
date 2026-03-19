@@ -137,6 +137,22 @@ export const SaveAsImage = () => {
 };
 SaveAsImage.displayName = "SaveAsImage";
 
+export const BatchExport = () => {
+  const setAppState = useExcalidrawSetAppState();
+  const { t } = useI18n();
+  return (
+    <DropdownMenuItem
+      icon={ExportImageIcon}
+      data-testid="batch-export-button"
+      onSelect={() => setAppState({ openDialog: { name: "batchExport" } })}
+      aria-label={t("batchExportDialog.title")}
+    >
+      {t("batchExportDialog.title")}
+    </DropdownMenuItem>
+  );
+};
+BatchExport.displayName = "BatchExport";
+
 export const CommandPalette = (opts?: { className?: string }) => {
   const setAppState = useExcalidrawSetAppState();
   const { t } = useI18n();

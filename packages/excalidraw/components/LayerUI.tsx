@@ -56,6 +56,7 @@ import { EyeDropper, activeEyeDropperAtom } from "./EyeDropper";
 import { FixedSideContainer } from "./FixedSideContainer";
 import { HelpDialog } from "./HelpDialog";
 import { HintViewer } from "./HintViewer";
+import { BatchExportDialog } from "./BatchExportDialog";
 import { ImageExportDialog } from "./ImageExportDialog";
 import { Island } from "./Island";
 import { JSONExportDialog } from "./JSONExportDialog";
@@ -556,6 +557,16 @@ const LayerUI = ({
       )}
       <tunnels.OverwriteConfirmDialogTunnel.Out />
       {renderImageExportDialog()}
+      {appState.openDialog?.name === "batchExport" && (
+        <BatchExportDialog
+          elements={elements}
+          appState={appState}
+          files={files}
+          actionManager={actionManager}
+          onCloseRequest={() => setAppState({ openDialog: null })}
+          name={app.getName()}
+        />
+      )}
       {renderJSONExportDialog()}
       {appState.openDialog?.name === "charts" && (
         <PasteChartDialog

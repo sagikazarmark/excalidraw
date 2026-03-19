@@ -1,0 +1,191 @@
+@use "../css/variables.module" as *;
+
+.excalidraw {
+  --BatchExportModal-preview-border: #d6d6d6;
+  --BatchExportModal-frame-bg: #f5f5f5;
+  --BatchExportModal-frame-selected: #e8f0fe;
+  --BatchExportModal-frame-hover: #f0f0f0;
+  --BatchExportModal-checkbox-accent: var(--color-primary);
+
+  &.theme--dark {
+    --BatchExportModal-preview-border: #5c5c5c;
+    --BatchExportModal-frame-bg: #2c2c2c;
+    --BatchExportModal-frame-selected: #1a3a5c;
+    --BatchExportModal-frame-hover: #383838;
+  }
+
+  .BatchExportModal {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    user-select: none;
+    min-height: 300px;
+
+    &__header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+
+      & h3 {
+        font-family: "Assistant";
+        font-weight: 700;
+        font-size: 1.313rem;
+        line-height: 130%;
+        padding: 0;
+        margin: 0;
+      }
+    }
+
+    &__selectAll {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0;
+
+      label {
+        font-family: "Assistant";
+        font-weight: 600;
+        font-size: 0.875rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+    }
+
+    &__emptyState {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+      text-align: center;
+      gap: 0.75rem;
+      color: var(--text-primary-color);
+
+      & p {
+        margin: 0;
+        font-size: 0.875rem;
+        opacity: 0.7;
+        max-width: 300px;
+      }
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 0.25rem;
+
+      @include isMobile {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        max-height: 40vh;
+      }
+    }
+
+    &__frameCard {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid var(--BatchExportModal-preview-border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+
+      &:hover {
+        background-color: var(--BatchExportModal-frame-hover);
+      }
+
+      &--selected {
+        border-color: var(--color-primary);
+        background-color: var(--BatchExportModal-frame-selected);
+      }
+
+      &__preview {
+        position: relative;
+        width: 100%;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==")
+          left center;
+        overflow: hidden;
+
+        & > canvas {
+          max-width: calc(100% - 0.5rem);
+          max-height: calc(100% - 0.5rem);
+          filter: none !important;
+        }
+
+        &__checkbox {
+          position: absolute;
+          top: 6px;
+          left: 6px;
+          z-index: 1;
+          width: 18px;
+          height: 18px;
+          cursor: pointer;
+          accent-color: var(--BatchExportModal-checkbox-accent);
+        }
+
+        &__loading {
+          font-size: 0.75rem;
+          opacity: 0.5;
+        }
+      }
+
+      &__name {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-family: "Assistant";
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+    }
+
+    &__settings {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      align-items: center;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--BatchExportModal-preview-border);
+
+      &__setting {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+
+        &__label {
+          font-family: "Assistant";
+          font-weight: 600;
+          font-size: 0.875rem;
+          line-height: 150%;
+        }
+      }
+    }
+
+    &__footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+
+      &__progress {
+        font-size: 0.875rem;
+        opacity: 0.7;
+      }
+    }
+  }
+}
