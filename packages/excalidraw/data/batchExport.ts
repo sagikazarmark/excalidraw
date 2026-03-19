@@ -217,11 +217,11 @@ const buildZip = (files: { name: string; data: Uint8Array }[]): Uint8Array => {
 
 const INVALID_FILENAME_CHARS = /[<>:"/\\|?*]/g;
 
-const sanitizeFilename = (name: string): string => {
+export const sanitizeFilename = (name: string): string => {
   return name.replace(INVALID_FILENAME_CHARS, "_").trim() || "untitled";
 };
 
-const deduplicateNames = (names: string[]): string[] => {
+export const deduplicateNames = (names: string[]): string[] => {
   const counts = new Map<string, number>();
   return names.map((name) => {
     const dotIdx = name.lastIndexOf(".");
@@ -337,7 +337,7 @@ export const batchExportFrames = async (
       files,
       opts,
     );
-    const arrayBuffer = await blob.arrayBuffer();
+    const arrayBuffer = await new Response(blob).arrayBuffer();
     zipFiles.push({
       name: filenames[i],
       data: new Uint8Array(arrayBuffer),
